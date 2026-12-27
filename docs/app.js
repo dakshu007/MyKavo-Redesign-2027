@@ -21,49 +21,119 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('header')) setMenu(false);
 });
 
-const mascot = document.querySelector('.mascot');
-if (mascot) {
-  const phrases = ["Hi, I'm Kavo!", "On duty!", "All good!", "High five!"];
-  let index = 0;
-  mascot.addEventListener('click', () => {
-    index = (index + 1) % phrases.length;
-    mascot.querySelector('.speech').textContent = phrases[index];
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      mascot.querySelector('svg').animate([
-        {transform:'translateY(0)'}, {transform:'translateY(-12px)'}, {transform:'translateY(0)'}
-      ], 320);
-    }
-  });
-}
+// Each scene has the same duration. The controls, text and charts share one clock.
+function installDemo(product) {
+  const get = selector => product.querySelector(selector);
+  const play = get('#play');
+  const timeline = get('input');
+  const conversation = get('.conversation');
+  const chapters = [
+    ['Site overview', get('.question').textContent, get('.reply strong').textContent, get('.reply p').textContent, 'Check performance'],
+    ['New slowdown', 'What changed after my update?', 'Your homepage slowed down.', 'Load time rose from 1.4 to 4.6 seconds. A new image, hero.png, accounts for the extra 3.2 seconds.', 'Ask Kavo how to fix it'],
+    ['Ask Kavo', 'How can I fix it?', 'Replace the 3 MB image.', 'Resize it to its display width, export it as WebP and update the page. Then check the load time again.', 'Preview the result'],
+    ['Check again', 'Did the smaller image help?', 'Yes! Back to 1.4 seconds.', 'The homepage loads 3.2 seconds faster. Uptime and SEO stayed steady after the change.', 'Replay demo'],
+  ];
+  // Keep the chart consistent with the measured time in each sample scene.
+  const series = get('.speed polyline');
+  const original = series.getAttribute('points');
+  const baseline = original.split(' ').slice(0, 23).join(' ');
+  const spike = ' 230,28 240,5 250,4 260,7 270,6 280,4 290,5';
+  const recovery = ' 230,6 240,5 250,29 260,33 270,35 280,32 290,34';
+  const duration = Number(timeline.max);
+  const length = duration / chapters.length;
+  let scene = 0;
+  let position = 0;
+  let clock, started;
 
-const dialog = document.querySelector('dialog');
-if (dialog) {
-  const slides = dialog.querySelectorAll('.slide');
-  const back = dialog.querySelector('.back');
-  const next = dialog.querySelector('.next');
-  let step = 0;
-  function show(n) {
-    step = n;
-    slides.forEach((slide, i) => { slide.hidden = i !== step; });
-    back.disabled = step === 0;
-    next.hidden = step === slides.length - 1;
-    if (next.hidden) dialog.querySelector('a').focus();
-    else if (back.disabled && dialog.open) next.focus();
+  function render(time) {
+    position = Math.min(duration, Math.max(0, time));
+    timeline.value = position;
+    timeline.style.setProperty("--played", (position / duration * 100) + "%");
+    const next = Math.min(Math.floor(position / length), chapters.length - 1);
+    const [name, question, title, answer, action] = chapters[next];
+    const stamp = '0:' + String(Math.floor(position)).padStart(2, '0');
+    const timer = get('.time');
+    const timeLabel = stamp + ' / 0:24';
+    if (timer.textContent !== timeLabel) timer.textContent = timeLabel;
+    timeline.setAttribute('aria-valuetext', name + ', ' + stamp);
+    if (next === scene) return;
+    scene = next;
+    const slow = scene === 1 || scene === 2;
+    product.classList.toggle('slow', slow);
+    product.classList.toggle('fixed', scene === 3);
+    get('.checks').hidden = slow;
+    get('.issue').hidden = !slow;
+    const points = slow ? baseline + spike : scene === 3 ? baseline + recovery : original;
+    series.setAttribute('points', points);
+    get('.speed polygon').setAttribute('points', '0,56 ' + points + ' 290,56');
+    get('#load-time').textContent = slow ? '4.6 s' : '1.4 s';
+    get('#chapter').textContent = name;
+    get('.question').textContent = question;
+    get('.reply strong').textContent = title;
+    get('.reply p').textContent = answer;
+    get('.ask-next').firstChild.textContent = action + ' ';
+    conversation.classList.remove('updated');
+    requestAnimationFrame(() => conversation.classList.add('updated'));
   }
-  document.getElementById('demo').addEventListener('click', () => {
-    show(0);
-    dialog.showModal();
+
+  function pause() {
+    clearInterval(clock);
+    clock = null;
+    play.classList.remove('playing');
+    play.setAttribute('aria-label', 'Play walkthrough');
+    conversation.setAttribute('aria-live', 'polite');
+  }
+
+  function start() {
+    pause();
+    if (position >= duration) render(0);
+    conversation.setAttribute('aria-live', 'off');
+    play.classList.add('playing');
+    play.setAttribute('aria-label', 'Pause walkthrough');
+    started = performance.now() - position * 1000;
+    clock = setInterval(() => {
+      render((performance.now() - started) / 1000);
+      if (position >= duration) pause();
+    }, 100);
+  }
+
+  function advance(direction) {
+    pause();
+    render(((scene + direction + chapters.length) % chapters.length) * length);
+  }
+
+  get('.ask-next').addEventListener('click', () => {
+    advance(1);
+    if (scene === 0) start();
   });
-  next.addEventListener('click', () => show(step + 1));
-  back.addEventListener('click', () => show(step - 1));
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  get('#next').addEventListener('click', () => advance(1));
+  get('#prev').addEventListener('click', () => advance(-1));
+  timeline.addEventListener('input', () => {
+    pause();
+    render(Number(timeline.value));
   });
+  play.addEventListener('click', () => clock ? pause() : start());
+  document.querySelector('#demo').addEventListener('click', () => {
+    render(0);
+    product.scrollIntoView({block: 'center'});
+    play.focus({preventScroll:true});
+    start();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) pause();
+  }).observe(product);
 }
 
+const product = document.querySelector('.product');
+if (product) installDemo(product);
+
+const motion = document.querySelector('#motion');
+function setMotion(stopped) {
+  document.body.classList.toggle('still', stopped);
+  motion.textContent = stopped ? 'Resume motion' : 'Pause motion';
+}
+motion.addEventListener('click', () => setMotion(!document.body.classList.contains('still')));
 function select(buttons, panels, activeIndex) {
   buttons.forEach((button, i) => {
     button.setAttribute('aria-pressed', String(i === activeIndex));
@@ -172,3 +242,19 @@ document.querySelectorAll('.tool').forEach(form => {
     if (form.reportValidity() && value) copy(form.querySelector('button'), value);
   });
 });
+
+// Browsers with WebMCP can read the same public guide as visitors. No user or account data.
+if (navigator.modelContext?.registerTool) {
+  const guide = document.querySelector('link[rel="alternate"][type="text/plain"]').href;
+  navigator.modelContext.registerTool({
+    name: 'read_mykavo_guide',
+    description: 'Read the public MyKavo website monitoring features, FAQs and page links. No live website data.',
+    inputSchema: {type:'object',properties:{},additionalProperties:false},
+    annotations: {readOnlyHint:true},
+    async execute() {
+      const response = await fetch(new URL('product.json', guide));
+      if (!response.ok) throw new Error('The MyKavo guide is currently unavailable.');
+      return {content:[{type:'text',text:await response.text()}]};
+    }
+  });
+}

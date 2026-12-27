@@ -1,0 +1,92 @@
+{
+  "name": "MyKavo",
+  "summary": "MyKavo monitors website uptime, performance, SEO and security. Ask Kavo, the AI site engineer, explains issues and suggests fixes.",
+  "pages": [
+    {
+      "name": "Home",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/",
+      "description": "MyKavo provides 24/7 AI website monitoring for uptime, speed, SEO and security. Ask Kavo, your AI site engineer, what went wrong and how to fix it."
+    },
+    {
+      "name": "Monitoring",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/monitoring/",
+      "description": "Explore website monitoring with MyKavo, from uptime and performance to security and search."
+    },
+    {
+      "name": "Site Engineer",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/ask-kavo/",
+      "description": "Ask Kavo to explain the issues affecting your site and guide you through a fix."
+    },
+    {
+      "name": "Pricing",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/pricing/",
+      "description": "Explore MyKavo Free, Pro, and Agency plans."
+    },
+    {
+      "name": "Free tools",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/tools/",
+      "description": "Create a search snippet, build campaign links, and generate a robots.txt file right in your browser."
+    },
+    {
+      "name": "Claude & ChatGPT",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/ai-connector/",
+      "description": "Explore ways to work with your website data in Claude and ChatGPT."
+    },
+    {
+      "name": "Log in",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/login/",
+      "description": "Continue to MyKavo to log in to your dashboard."
+    },
+    {
+      "name": "Start free",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/signup/",
+      "description": "Start free with MyKavo and monitor your website."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Uptime",
+      "description": "Know when your site stops responding and when it comes back online."
+    },
+    {
+      "name": "Performance",
+      "description": "See when pages slow down and find what’s making visitors wait."
+    },
+    {
+      "name": "SEO",
+      "description": "Spot missing titles, broken links, and pages search engines can’t reach."
+    },
+    {
+      "name": "Security",
+      "description": "Find weak spots in your site’s security settings and learn how to close them."
+    },
+    {
+      "name": "SSL certificates",
+      "description": "Keep an eye on certificate expiry dates to avoid browser warnings."
+    },
+    {
+      "name": "Domains",
+      "description": "Stay ahead of domain renewals and catch changes that can take your site offline."
+    }
+  ],
+  "questions": [
+    {
+      "question": "What does MyKavo monitor?",
+      "answer": "MyKavo checks your site’s availability, load times, search visibility, and security. It also tracks domain and SSL certificate expiry."
+    },
+    {
+      "question": "What can I ask Kavo?",
+      "answer": "Ask about a specific change, like why your homepage got slower after an update. Kavo uses the checks on your site to explain likely causes and suggest a fix."
+    },
+    {
+      "question": "Do I need to write code?",
+      "answer": "You can review monitoring results and ask questions in plain language. Some fixes, like changing server settings, may need help from a developer."
+    },
+    {
+      "question": "Can I try MyKavo for free?",
+      "answer": "Yes. Start with the Free plan and upgrade to Pro or Agency when you need more."
+    }
+  ],
+  "pricingSource": "https://mykavo.app/pricing",
+  "demoData": "Illustrative only"
+}

@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:dakshu007.github.io:mykavo:product",
+      "displayName": "MyKavo website monitoring guide",
+      "type": "application/json",
+      "url": "https://dakshu007.github.io/MyKavo-Redesign-2027/product.json",
+      "representativeQueries": [
+        "What does MyKavo monitor?",
+        "How does Ask Kavo help fix my website?",
+        "Which free website tools does MyKavo offer?"
+      ]
+    }
+  ]
+}

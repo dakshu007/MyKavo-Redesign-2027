@@ -1,0 +1,20 @@
+# MyKavo
+
+> MyKavo monitors website uptime, performance, SEO and security. Ask Kavo, the AI site engineer, explains issues and suggests fixes.
+
+The interactive demo uses example data. Account access and billing are handled at https://mykavo.app/.
+
+## Pages
+
+- [Home](https://dakshu007.github.io/MyKavo-Redesign-2027/): MyKavo provides 24/7 AI website monitoring for uptime, speed, SEO and security. Ask Kavo, your AI site engineer, what went wrong and how to fix it.
+- [Monitoring](https://dakshu007.github.io/MyKavo-Redesign-2027/monitoring/): Explore website monitoring with MyKavo, from uptime and performance to security and search.
+- [Site Engineer](https://dakshu007.github.io/MyKavo-Redesign-2027/ask-kavo/): Ask Kavo to explain the issues affecting your site and guide you through a fix.
+- [Pricing](https://dakshu007.github.io/MyKavo-Redesign-2027/pricing/): Explore MyKavo Free, Pro, and Agency plans.
+- [Free tools](https://dakshu007.github.io/MyKavo-Redesign-2027/tools/): Create a search snippet, build campaign links, and generate a robots.txt file right in your browser.
+- [Claude & ChatGPT](https://dakshu007.github.io/MyKavo-Redesign-2027/ai-connector/): Explore ways to work with your website data in Claude and ChatGPT.
+- [Log in](https://dakshu007.github.io/MyKavo-Redesign-2027/login/): Continue to MyKavo to log in to your dashboard.
+- [Start free](https://dakshu007.github.io/MyKavo-Redesign-2027/signup/): Start free with MyKavo and monitor your website.
+
+## Reference
+
+- [Product facts and frequently asked questions](https://dakshu007.github.io/MyKavo-Redesign-2027/product.json)
