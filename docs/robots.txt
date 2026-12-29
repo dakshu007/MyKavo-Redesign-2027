@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://dakshu007.github.io/MyKavo-Redesign-2027/sitemap.xml

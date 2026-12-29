@@ -280,10 +280,8 @@ def guides():
     }]}
     (OUT/'.well-known').mkdir(exist_ok=True)
     save_json(OUT/'.well-known/ai-catalog.json',catalog)
-    (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += ''.join(f'  <url><loc>{absolute(page)}</loc></url>\n' for page in PAGES)
-    (OUT/'sitemap.xml').write_text(sitemap+'</urlset>\n')
+    (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n')
+    (OUT/'sitemap.xml').unlink(missing_ok=True)
 
 def metadata(slug,title,description):
     url = absolute(slug)
@@ -305,9 +303,8 @@ def metadata(slug,title,description):
     return f'''<title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <meta name="keywords" content="{escape(', '.join(TERMS[slug]))}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{url}">
-<link rel="sitemap" type="application/xml" href="{base}sitemap.xml">
 <link rel="ai-catalog" href="{base}.well-known/ai-catalog.json">
 <link rel="alternate" type="text/plain" href="{base}llms.txt" title="MyKavo guide for AI assistants">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MyKavo">
